@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:base", ":dependencyDashboard", ":semanticCommitsDisabled"],
+  "extends": ["config:recommended", ":dependencyDashboard", ":semanticCommitsDisabled"],
   "labels": ["dependencies"],
   "rangeStrategy": "replace",
   "timezone": "Europe/Rome",
@@ -12,6 +12,11 @@
     "schedule": ["before 6am on Monday"]
   },
   "packageRules": [
+    {
+      "description": "typescript-eslint does not support TypeScript 7 yet; revisit when it does.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6.1.0"
+    },
     {
       "matchDepTypes": ["dependencies", "devDependencies"],
       "matchUpdateTypes": ["minor", "patch"],

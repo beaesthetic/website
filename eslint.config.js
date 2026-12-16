@@ -6,12 +6,10 @@ import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
   {
-    // src/ is the Vue code, kept only as a porting reference until the cutover PR deletes it.
     ignores: [
       'build/',
       '.react-router/',
       'node_modules/',
-      'src/',
       'prototypes/',
       '.claude/',
       'docs/',

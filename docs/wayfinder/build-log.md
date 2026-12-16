@@ -109,3 +109,7 @@ Smoke script: 17 of 17 against the local build. Against today's production (stil
 ## First CI run (PR "Migrate the website from Vue 2 to React 19")
 
 Failed on the runner, passed locally: `SITE_URL` came from `.env`, which is git-ignored and so absent in CI, and `new URL(path, undefined)` threw while prerendering `/`. Fixed by giving `SITE_URL` (app and `scripts/postbuild.mjs`) the production default, with `VITE_SITE_URL` as an optional override. Lesson: a green local build proves nothing about files that are git-ignored; reproduce CI by building with them moved away.
+
+## Cutover commit
+
+Deleted `src/` (the Vue code, 26 files) and its ignore entries; README no longer says "migration in progress". Also brought `renovate.json` in line with the Deploy and CI decision, which had been missed in slice 1: `config:recommended`, and TypeScript capped below 6.1 until `typescript-eslint` supports 7. Pages source confirmed as "GitHub Actions" (`build_type: workflow`, custom domain `www.beaesthetic.it` kept).
