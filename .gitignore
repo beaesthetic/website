@@ -162,3 +162,6 @@ hugo-cv/static/assets/cvs/
 build/
 playwright-report/
 test-results/
+
+# Claude Code local files (third-party skills, local settings)
+.claude/
