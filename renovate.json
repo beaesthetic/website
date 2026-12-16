@@ -1,52 +1,34 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:base",
-    ":dependencyDashboard",
-    ":semanticCommitsDisabled"
-  ],
-  "labels": [
-    "dependencies"
-  ],
+  "extends": ["config:recommended", ":dependencyDashboard", ":semanticCommitsDisabled"],
+  "labels": ["dependencies"],
   "rangeStrategy": "replace",
   "timezone": "Europe/Rome",
-  "schedule": [
-    "before 6am on Monday"
-  ],
+  "schedule": ["before 6am on Monday"],
   "prHourlyLimit": 2,
   "prConcurrentLimit": 5,
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": [
-      "before 6am on Monday"
-    ]
+    "schedule": ["before 6am on Monday"]
   },
   "packageRules": [
     {
-      "matchDepTypes": [
-        "dependencies",
-        "devDependencies"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
+      "description": "typescript-eslint does not support TypeScript 7 yet; revisit when it does.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6.1.0"
+    },
+    {
+      "matchDepTypes": ["dependencies", "devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
       "groupName": "non-major npm dependencies"
     },
     {
-      "matchManagers": [
-        "github-actions"
-      ],
+      "matchManagers": ["github-actions"],
       "groupName": "github actions"
     },
     {
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "labels": [
-        "dependencies",
-        "major-update"
-      ]
+      "matchUpdateTypes": ["major"],
+      "labels": ["dependencies", "major-update"]
     }
   ]
 }
