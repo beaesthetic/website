@@ -1,6 +1,7 @@
 import { usePromos, useServices } from '~/content/queries'
 import { fetchPromos, latestActivePromo } from '~/content/promo'
 import { fetchServices } from '~/content/services'
+import { pageMeta } from '~/lib/seo'
 import { Hero } from '~/sections/hero'
 import { Partners } from '~/sections/partners'
 import { Services } from '~/sections/services'
@@ -14,7 +15,12 @@ export async function loader() {
 }
 
 export function meta() {
-  return [{ title: 'BeAesthetic' }]
+  return pageMeta({
+    title: 'BeAesthetic',
+    description:
+      'BeAesthetic, centro estetico a Cagli (PU): trattamenti viso, corpo, epilazione, mani, piedi e solarium. Prenota il tuo appuntamento.',
+    path: '/',
+  })
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {

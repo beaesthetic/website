@@ -1,6 +1,7 @@
 import { PromoCard } from '~/components/promo-card'
 import { usePromos } from '~/content/queries'
 import { activePromos, fetchPromos } from '~/content/promo'
+import { pageMeta } from '~/lib/seo'
 import type { Route } from './+types/promo'
 
 // Build time: the promotions are read once and baked into the HTML.
@@ -14,7 +15,12 @@ export async function clientLoader() {
 }
 
 export function meta() {
-  return [{ title: 'Promozioni | BeAesthetic' }]
+  return pageMeta({
+    title: 'Promozioni | BeAesthetic',
+    description:
+      'Le promozioni attive di BeAesthetic a Cagli: scopri le offerte su trattamenti estetici e solarium.',
+    path: '/promo',
+  })
 }
 
 export default function PromoPage({ loaderData }: Route.ComponentProps) {

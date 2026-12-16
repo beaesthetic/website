@@ -1,8 +1,17 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
+import {
+  isRouteErrorResponse,
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  useRouteError,
+} from 'react-router'
 import { AppBar } from './components/app-bar'
 import { Footer } from './components/footer'
+import { NotFound, SomethingWentWrong } from './components/not-found'
 import './app.css'
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -39,6 +48,20 @@ export default function App() {
       <main>
         <Outlet />
       </main>
+      <Footer />
+    </QueryClientProvider>
+  )
+}
+
+/** Unknown URLs and unknown service slugs (a 404 thrown by a loader) land here, inside the shell. */
+export function ErrorBoundary() {
+  const error = useRouteError()
+  const notFound = isRouteErrorResponse(error) && error.status === 404
+  if (!notFound) console.error(error)
+  return (
+    <QueryClientProvider client={new QueryClient()}>
+      <AppBar />
+      <main>{notFound ? <NotFound /> : <SomethingWentWrong />}</main>
       <Footer />
     </QueryClientProvider>
   )

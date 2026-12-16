@@ -17,8 +17,13 @@ npm run dev        # dev server
 npm run build      # prerendered static site in build/client (needs network: reads Firestore)
 npm run preview    # serve the build like GitHub Pages would
 npm run check      # typecheck, lint, format check, unit tests
-npm run test:e2e   # JavaScript-off prerender check; run `npm run build` first
+npm run test:e2e   # JavaScript-off prerender, SEO and not-found checks; run `npm run build` first
+npm run test:visual -- shell home service promo   # screenshot diff against the live Vue site
+node scripts/smoke.mjs [url] [--local]            # post-deploy smoke test (default: production)
 ```
+
+`test:visual` and the smoke script need `npm run preview` running (and, for `test:visual`, the live
+Vue site still deployed as the reference).
 
 ## Content
 

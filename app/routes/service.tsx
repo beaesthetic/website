@@ -2,6 +2,7 @@ import { data } from 'react-router'
 import { ServiceDescription } from '~/components/service-description'
 import { useService } from '~/content/queries'
 import { fetchServices, findService } from '~/content/services'
+import { pageMeta, plainText } from '~/lib/seo'
 import type { Route } from './+types/service'
 
 async function loadService(slug: string | undefined) {
@@ -21,7 +22,16 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
 }
 
 export function meta({ loaderData }: Route.MetaArgs) {
-  return [{ title: `${loaderData.service.title} | BeAesthetic` }]
+  const { service } = loaderData
+  const text = service.description ?? service.descriptions.find((d) => d.description)?.description
+  return pageMeta({
+    title: `${service.title} | BeAesthetic`,
+    description: text
+      ? plainText(text)
+      : `${service.title} presso BeAesthetic a Cagli (PU). Scopri i trattamenti e prenota.`,
+    path: `/services/${encodeURIComponent(service.name)}`,
+    image: service.thumbnail,
+  })
 }
 
 export default function ServicePage({ loaderData, params }: Route.ComponentProps) {

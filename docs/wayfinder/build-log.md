@@ -91,3 +91,17 @@ Behaviour changes, deliberate:
 Visual check: 49 regions (shell, home, service, promo) match at 1440, 800 and 390px: boxes within 0.4px, pixel diffs 0.00% to 0.80%. For promo the comparison hides the expired card on the live page (accepted deviation) and masks the banner text (the live banner can show a different promotion).
 
 Lessons: Vuetify utilities such as `d-flex` use `!important`, so a comparison that hides live elements must set `display` with `important`. `v-container` has 12px padding that `.vcontainer` does not; the promo list needs `p-3`.
+
+## Slice 6: SEO and not-found (branch `slice/6-seo`)
+
+Built:
+- `pageMeta()` in `app/lib/seo.ts`: title, description, canonical link (www host, trailing slash), Open Graph and Twitter tags for the home, `/promo` and every service (description from the service text, cut at a word boundary to 160 characters; image from its thumbnail).
+- `scripts/postbuild.mjs`: copies the SPA fallback to `404.html` and writes `robots.txt` and `sitemap.xml`. The sitemap is built from the pages that were actually prerendered, so it needs no second Firestore read and can never list a page that does not exist. It lists 9 pages: home, promo, six services and the privacy policy; `admin-app-privacy-policy` is excluded.
+- A not-found page inside the shell (app bar and footer), `noindex`, for unknown URLs (catch-all route) and unknown service slugs (the loader's 404 reaches the root `ErrorBoundary`). The same boundary has a generic "something went wrong" state.
+- `scripts/smoke.mjs`: the post-go-live check from the Cutover and rollback ticket.
+
+Deviation from the plan, on purpose: the plan said `404.html` would be "the prerendered not-found page". It stays the SPA shell instead. The shell must boot the app and resolve the URL client-side, otherwise a service added to Firestore after the last build would show "not found" until the next rebuild. The not-found page is rendered by the client once the router knows the path is unknown. Consequence: a crawler that requests a truly unknown URL gets GitHub's 404 status (correct) with the shell as the body.
+
+Verification: 35 e2e tests, 25 unit tests, `npm run check` clean, 49 of 49 visual regions unchanged. The Lighthouse SEO and accessibility scores the plan said to report were not run (no Lighthouse available in this environment); the JavaScript-off metadata assertions cover the SEO content.
+
+Smoke script: 17 of 17 against the local build. Against today's production (still Vue) it fails 7 of 14, exactly on the things the migration changes (sitemap, robots, prerendered content, the app shell for unknown URLs, Firestore content in the new build). Cookiebot draws no banner for an automated browser, so the script checks that its script loads and initialises; **seeing the banner remains a manual step at cutover**.
