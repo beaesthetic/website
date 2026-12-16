@@ -7,9 +7,8 @@ export type NavItem = {
 
 export const nav: readonly NavItem[] = [
   { label: 'Trattamenti', to: '/#services', activePrefix: '/services' },
-  { label: 'Dove', to: '/#section-where-i-am' },
-  { label: 'Orari', to: '/#timetables' },
-  { label: 'Marchi', to: '/#partners' },
-  { label: 'Contatti', to: '/#contacts' },
   { label: 'Promozioni', to: '/promo', activePrefix: '/promo' },
+  { label: 'Il centro', to: '/#centro' },
+  { label: 'Orari', to: '/#orari' },
+  { label: 'Contatti', to: '/#contatti' },
 ]

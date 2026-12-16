@@ -52,20 +52,22 @@ test.describe('prerendered promo page (JavaScript off)', () => {
     }
   })
 
-  test('the home banner appears exactly when there is an active promotion', async ({ page }) => {
+  test('the home promo panel appears exactly when there is an active promotion', async ({
+    page,
+  }) => {
     await page.goto('/promo')
     const active = await page.locator('#promo-list article').count()
     await page.goto('/')
-    const banner = page.locator('#promo-banner-slot a[href="/promo"]')
+    const banner = page.locator('#promo a[href="/promo"]')
     await expect(banner).toHaveCount(active > 0 ? 1 : 0)
-    if (active > 0) await expect(page.locator('#promo-banner-slot')).toContainText('Promo attive')
+    if (active > 0) await expect(page.locator('#promo')).toContainText('Promo attive')
   })
 })
 
-test('the banner is a real link that navigates to /promo on desktop', async ({ page }) => {
+test('the promo panel is a real link that navigates to /promo', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
-  const banner = page.locator('#promo-banner-slot a[href="/promo"]')
+  const banner = page.locator('#promo a[href="/promo"]')
   test.skip((await banner.count()) === 0, 'no active promotion right now')
   await banner.click()
   await expect(page).toHaveURL(/\/promo$/)

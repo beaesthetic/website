@@ -7,7 +7,7 @@ test('home is prerendered with its title and Firestore content', async ({ page }
   await page.goto('/')
   await expect(page).toHaveTitle('BeAesthetic')
   await expect(page.locator('html')).toHaveAttribute('lang', 'it')
-  await expect(page.getByRole('heading', { name: 'Trattamenti Professionali' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'I nostri trattamenti' })).toBeVisible()
   expect(await page.locator('#services a').count()).toBeGreaterThan(0)
 })
 

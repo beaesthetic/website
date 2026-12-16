@@ -1,50 +1,44 @@
+import { Link } from 'react-router'
 import { business } from '~/data/business'
 import { contacts } from '~/data/contacts'
-import { IconWithText } from './icon-with-text'
+import { Icon } from './icon'
 
 export function Footer() {
   return (
-    <footer id="contacts" className="bg-antique text-black">
-      <div className="p-4 text-center text-[0.875rem] leading-[1.375rem] tracking-[.0071428571em] text-black/60">
-        <div className="vcontainer">
-          <div className="grid items-center md:grid-cols-2">
-            <div className="p-3 text-left font-brand">
-              {business.name}
-              <br />
-              {business.addressLines.map((line) => (
-                <span key={line}>
-                  {line}
-                  <br />
-                </span>
-              ))}
-              Tel. {business.phone}
-              <br />
-              P. iva {business.vat}
-              <br />
-            </div>
-            <div className="p-3">
-              <div className="mb-2 font-brand">Contatti</div>
-              <div className="inline-flex flex-wrap">
-                {contacts.map((contact) => (
-                  <div key={contact.icon} className="mr-4 flex-auto">
-                    <IconWithText icon={contact.icon} href={contact.href} title={contact.name} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+    <footer className="border-t border-line bg-cream">
+      <div className="page-container flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-8 text-sm text-muted">
+        <div>
+          © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {business.name} · P.
+          IVA {business.vat}
         </div>
-      </div>
-      <div className="vcontainer px-3 py-3">
-        <hr className="border-black/12" />
-      </div>
-      <div className="p-4 text-right font-brand text-[0.7em] leading-[1.375rem] tracking-[.0071428571em]">
-        <span suppressHydrationWarning>{new Date().getFullYear()}</span> — {business.name} - Site by
-        Andrea Petreti
-        <span className="mx-2">|</span>
-        <a className="underline" href="/privacy-policy/" target="_blank" rel="noopener noreferrer">
-          Privacy Policy
-        </a>
+        <ul className="flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+          {contacts.map((contact) => (
+            <li key={contact.icon}>
+              <a
+                href={contact.href}
+                target={contact.icon === 'phone' ? undefined : '_blank'}
+                rel={contact.icon === 'phone' ? undefined : 'noopener noreferrer'}
+                className="inline-flex items-center gap-2 hover:text-clay"
+              >
+                <Icon name={contact.icon} size={18} />
+                {contact.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span>Sito di Andrea Petreti</span>
+          <span aria-hidden="true">|</span>
+          <Link
+            to="/privacy-policy/"
+            reloadDocument
+            className="underline hover:text-clay"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Privacy Policy
+          </Link>
+        </div>
       </div>
     </footer>
   )

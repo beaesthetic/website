@@ -2,7 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import type { ComponentProps } from 'react'
 import { cn } from '~/lib/cn'
 
-// shadcn-style Sheet (right side), matching Vuetify's temporary navigation drawer (256px).
+// shadcn-style Sheet, sliding in from the right (the mobile menu).
 export const Sheet = Dialog.Root
 export const SheetClose = Dialog.Close
 
@@ -13,10 +13,10 @@ export function SheetContent({
 }: ComponentProps<typeof Dialog.Content>) {
   return (
     <Dialog.Portal>
-      <Dialog.Overlay className="fixed inset-0 z-[200] bg-black/50" />
+      <Dialog.Overlay className="fixed inset-0 z-[200] bg-ink/50" />
       <Dialog.Content
         className={cn(
-          'fixed inset-y-0 right-0 z-[201] w-64 bg-white shadow-xl outline-none',
+          'fixed inset-y-0 right-0 z-[201] w-72 max-w-[85vw] overflow-y-auto bg-cream shadow-xl outline-none',
           className,
         )}
         {...props}

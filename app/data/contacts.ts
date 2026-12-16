@@ -13,5 +13,8 @@ export const contacts: readonly Contact[] = [
     name: 'centro.beaesthetic',
     href: 'https://www.instagram.com/centro.beaesthetic/',
   },
-  { icon: 'whatsapp', name: '+39 351 52 53 634', href: 'https://wa.me/+393515253634' },
+  { icon: 'whatsapp', name: '+39 351 52 53 634', href: 'https://wa.me/393515253634' },
 ]
+
+/** The WhatsApp link, used by every "Prenota" button. */
+export const whatsappHref = contacts.find((c) => c.icon === 'whatsapp')?.href ?? ''

@@ -1,7 +1,10 @@
 import { data } from 'react-router'
+import { PageBanner } from '~/components/page-banner'
 import { ServiceDescription } from '~/components/service-description'
+import { buttonVariants } from '~/components/ui/button'
 import { useService } from '~/content/queries'
 import { fetchServices, findService } from '~/content/services'
+import { whatsappHref } from '~/data/contacts'
 import { pageMeta, plainText } from '~/lib/seo'
 import type { Route } from './+types/service'
 
@@ -38,33 +41,22 @@ export default function ServicePage({ loaderData, params }: Route.ComponentProps
   // Seeded from the loader, then refreshed quietly so visitors see current content.
   const { data: fresh } = useService(params.serviceName, loaderData.service)
   const service = fresh ?? loaderData.service
+  const message = encodeURIComponent(`Buongiorno, vorrei informazioni su: ${service.title}`)
 
   return (
-    <div id="service-detail" className="overflow-x-clip pt-(--header-h)">
-      <div id="service-header" className="relative aspect-[2] md:aspect-[5]">
-        <img
-          src={service.thumbnail}
-          alt=""
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 size-full object-cover object-center"
-        />
-        <div
-          data-mask
-          className="absolute inset-0 bg-gradient-to-t from-black/20 via-black/50 to-black/20"
-        />
-        <div className="vcontainer relative flex h-full items-center font-brand text-2xl leading-normal text-white">
-          <div className="ml-[8.3333%] w-10/12 p-3 sm:ml-[16.6667%] sm:w-8/12 md:ml-[25%] md:w-1/2">
-            <h1 className="text-[1em] font-[inherit]">{service.title}</h1>
-            <hr className="my-4 border-white" />
-          </div>
-        </div>
-      </div>
-      <div id="service-body" className="-mx-3 my-5">
-        <div className="ml-[8.3333%] w-10/12 p-3 sm:ml-[16.6667%] sm:w-8/12 md:ml-[25%] md:w-1/2">
-          {service.descriptions.map((description) => (
-            <ServiceDescription key={description.name} {...description} />
-          ))}
+    <div id="service-detail">
+      <PageBanner image={service.thumbnail} title={service.title} />
+      <div id="service-body" className="page-container max-w-[920px] py-14 sm:py-20">
+        {service.descriptions.map((description) => (
+          <ServiceDescription key={description.name} {...description} />
+        ))}
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-sand p-8 sm:p-10">
+          <p className="max-w-[20em] font-display text-3xl leading-tight font-light">
+            Vuoi prenotare o sapere di più?
+          </p>
+          <a href={`${whatsappHref}?text=${message}`} className={buttonVariants({ size: 'lg' })}>
+            Scrivici su WhatsApp
+          </a>
         </div>
       </div>
     </div>

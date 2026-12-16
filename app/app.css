@@ -1,51 +1,49 @@
-@import '@fontsource-variable/montserrat';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/fraunces/wght-italic.css';
 @import 'tailwindcss';
 
 @theme {
-  /* Vuetify 2 breakpoints (threshold minus scrollbar), so existing layouts line up. */
-  --breakpoint-sm: 600px;
-  --breakpoint-md: 960px;
-  --breakpoint-lg: 1264px;
-  --breakpoint-xl: 1904px;
-  --breakpoint-2xl: 99999px;
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
 
-  --font-sans: Roboto, system-ui, sans-serif;
-  --font-brand: 'Montserrat Variable', sans-serif;
-  --color-antique: antiquewhite;
-  --shadow-appbar:
-    0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14),
-    0 1px 10px 0 rgba(0, 0, 0, 0.12);
+  /* "Argilla": warm cream and clay. Every text/background pair here is at least 4.5:1. */
+  --color-cream: #f7f1ea;
+  --color-ink: #2b211c;
+  --color-body: #4a3c33;
+  --color-muted: #6b5b50;
+  --color-clay: #9a5238;
+  --color-clay-dark: #82432d;
+  --color-sand: #e8d9c8;
+  --color-line: #ddcdbb;
 }
 
 :root {
-  /* One source of truth for the fixed header; content padding and anchor offset read it. */
-  --header-h: 128px;
+  /* Height of the sticky header; anchor links scroll to just below it. */
+  --header-h: 88px;
 }
 
 html {
-  /* Vuetify's default text colour: 87% black. */
-  color: rgba(0, 0, 0, 0.87);
+  background: var(--color-cream);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   scroll-padding-top: var(--header-h);
+  scroll-behavior: smooth;
 }
 
-/* Vuetify's .container: max-width steps at md / lg / xl. */
-.vcontainer {
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/** Page column: 1200px wide with a 32px gutter (16px on phones). */
+@utility page-container {
   width: 100%;
+  max-width: 1200px;
   margin-inline: auto;
-}
-@media (min-width: 960px) {
-  .vcontainer {
-    max-width: 900px;
-  }
-}
-@media (min-width: 1264px) {
-  .vcontainer {
-    max-width: 1185px;
-  }
-}
-@media (min-width: 1904px) {
-  .vcontainer {
-    max-width: 1785px;
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
   }
 }

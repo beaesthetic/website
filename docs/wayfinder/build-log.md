@@ -113,3 +113,11 @@ Failed on the runner, passed locally: `SITE_URL` came from `.env`, which is git-
 ## Cutover commit
 
 Deleted `src/` (the Vue code, 26 files) and its ignore entries; README no longer says "migration in progress". Also brought `renovate.json` in line with the Deploy and CI decision, which had been missed in slice 1: `config:recommended`, and TypeScript capped below 6.1 until `typescript-eslint` supports 7. Pages source confirmed as "GitHub Actions" (`build_type: workflow`, custom domain `www.beaesthetic.it` kept).
+
+## Redesign "Argilla" (branch `redesign/argilla`)
+
+New look from the approved draft A: Fraunces + DM Sans (self-hosted via fontsource), cream/clay
+palette, sticky header, arch hero, numbered service cards, promo panel, "Il centro" with the brand
+logos, timetable plus dark contact card. Monday is now shown as closed (the old data said 14-19).
+Kept from the current site: Firestore content, URLs, anchors for tests, Cookiebot, the lazy map embed.
+`scripts/visual-compare.mjs` compares against the old Vue site and no longer applies.
