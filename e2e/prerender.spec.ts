@@ -8,7 +8,7 @@ test('home is prerendered with its title and Firestore content', async ({ page }
   await expect(page).toHaveTitle('BeAesthetic')
   await expect(page.locator('html')).toHaveAttribute('lang', 'it')
   await expect(page.getByRole('heading', { name: 'Trattamenti Professionali' })).toBeVisible()
-  expect(await page.getByRole('listitem').count()).toBeGreaterThan(0)
+  expect(await page.locator('#services a').count()).toBeGreaterThan(0)
 })
 
 test('legal pages stay available as static files', async ({ request }) => {

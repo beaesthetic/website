@@ -35,3 +35,22 @@ What the comparison taught us (keep for later slices):
 - `eslint-plugin-react-hooks` v7 forbids `setState` inside an effect: close the drawer from the link's click handler.
 
 Differences from the live site (accepted): bold text is a true 700 from the variable font, where the live site uses the browser's synthesised bold. It shows up as slightly heavier "Contatti" in the footer.
+
+## Slice 3: home (branch `slice/3-home`)
+
+Built: hero with the contact bar, services grid (real links), "where I am" with the lazy map, timetable, partners strip with arrows, typed `timetable` and `partners` data, a shared `SectionTitle`.
+
+Visual check (`npm run test:visual home`): every region matches the live site at 1440, 800 and 390px, with box differences of 0px and pixel diffs of 0.00% to 0.68%. The contact bar's promo column is masked on both sides until slice 5 builds the banner (see `mask` in `scripts/visual-targets.mjs`; remove it then).
+
+What the comparison taught us:
+- **Margin collapse:** Vuetify columns are flex items, so a title's bottom margin never collapses into the content below. In plain block layout it does (16px vs 12px, or 16px vs 32px). Give titles that sit in their own column `flow-root`; leave titles that share a column with their content alone (the timetable).
+- **Dense rows:** `row--dense` has -4px margins, so a dense grid needs `-mx-1 -mb-1` (and the column padding is 4px where `pa-0` is not set).
+- **Vuetify typography wins:** `.text-h5` forces weight 400 with `!important`, so a plain `font-weight: bold` in the Vue styles never took effect. "Marchi Selezionati" renders regular; "Dove Sono" and "Orari" use `!important` and render bold. Check the computed weight on the live page, not the Vue source.
+- **Weights:** the live site only loads Montserrat 400, so a requested 300 or 500 renders 400. Use `font-normal` wherever Vuetify asked for 300 or 500 (timetable included).
+- **Icon sizes are in `em`:** the contact bar icons are 1.4em and 1.5em of an 11.2px font, about 16px, not 24px.
+- **Tables:** Tailwind's reset removes the default 2px `border-spacing`; the live timetable keeps it.
+- **Image masks:** the live site's `.v-image__image` includes the gradient; mark our gradient overlays with `data-mask` so both sides hide the same things.
+- `margin-top` on the first child of the hero collapses through it; use `padding-top` for the header offset.
+
+Assets: `public/img/services/solarium.jpg` re-encoded in place, 4032 px wide and 907 KB down to 1280 px and 217 KB, same path, name and format. The other JPEGs (100 to 220 KB, at most 1620 px) were left alone, and PNGs were not touched.
+Findings for later slices: the Vue promo page defines an expiry filter (`promotions`) but its template loops over the unfiltered `promo`, so expired promos currently show; listing only active ones in slice 5 is a visible behaviour change, as decided.

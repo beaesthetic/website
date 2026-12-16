@@ -23,7 +23,9 @@ test.describe('prerendered shell (JavaScript off)', () => {
       'href',
       '/privacy-policy/',
     )
-    await expect(page.getByRole('link', { name: 'centro.beaesthetic' })).toBeVisible()
+    await expect(
+      page.getByRole('contentinfo').getByRole('link', { name: 'centro.beaesthetic' }),
+    ).toBeVisible()
   })
 })
 

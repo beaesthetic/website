@@ -28,7 +28,7 @@ const selected = names.length > 0 ? names : Object.keys(targets)
 const MASK_CSS = `
   *, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
   html { scroll-behavior: auto !important; }
-  img, iframe, video, .v-image__image, .v-image__placeholder { visibility: hidden !important; }
+  img, iframe, video, [data-mask], .v-image__image, .v-image__placeholder { visibility: hidden !important; }
   ${HIDE_ALWAYS.map((s) => `${s}`).join(', ')} { display: none !important; }
 `
 
@@ -51,6 +51,15 @@ async function measure(page, selector, fromBottom) {
       // other sections are still stubs. Their size and horizontal position are still compared.
       return { x: r.x, y: skipY ? 0 : r.y + (fixed ? 0 : scrollY), w: r.width, h: r.height }
     }, fromBottom)
+}
+
+async function applyMask(page, selectors = []) {
+  for (const selector of selectors) {
+    await page
+      .locator(selector)
+      .first()
+      .evaluate((el) => (el.style.visibility = 'hidden'))
+  }
 }
 
 async function capture(page, selector, hideHeader) {
@@ -100,6 +109,7 @@ for (const name of selected) {
     const live = await open(browser, LIVE_ORIGIN, target.path, width)
     const local = await open(browser, LOCAL_ORIGIN, target.path, width)
     for (const pair of target.pairs) {
+      if (pair.minWidth && width < pair.minWidth) continue
       const label = `${name} / ${pair.name} @${width}`
       try {
         const [lb, nb] = [
@@ -112,6 +122,8 @@ for (const name of selected) {
           Math.abs(lb.w - nb.w),
           Math.abs(lb.h - nb.h),
         )
+        await applyMask(live, pair.mask?.live)
+        await applyMask(local, pair.mask?.local)
         const hide = pair.isHeader ? null : [HEADER.live, HEADER.local]
         const [la, na] = [
           await capture(live, pair.live, hide?.[0]),

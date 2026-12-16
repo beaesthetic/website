@@ -9,6 +9,26 @@ export const HIDE_ALWAYS = ['#CybotCookiebotDialog', '#CybotCookiebotDialogBodyU
 export const HEADER = { live: '.v-app-bar', local: 'header' }
 
 export const targets = {
+  home: {
+    path: '/',
+    pairs: [
+      { name: 'hero', live: '.fill-viewport', local: '#hero' },
+      // The contact bar only exists from 960px up (hidden-sm-and-down on the live site).
+      {
+        name: 'contact bar',
+        live: '#contact-header',
+        local: '#contact-header',
+        minWidth: 960,
+        // Slice 5 builds the promo banner; until then its column is hidden on both sides.
+        mask: { live: ['#contact-header .col-5'], local: ['#promo-banner-slot'] },
+      },
+      { name: 'services', live: '#services', local: '#services' },
+      { name: 'where I am', live: '#section-where-i-am', local: '#section-where-i-am' },
+      { name: 'timetable', live: '#timetables', local: '#timetables' },
+      { name: 'partners', live: '#partners', local: '#partners' },
+      { name: 'footer', live: 'footer.v-footer', local: 'footer' },
+    ],
+  },
   shell: {
     path: '/',
     pairs: [
