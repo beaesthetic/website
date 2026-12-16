@@ -105,3 +105,7 @@ Deviation from the plan, on purpose: the plan said `404.html` would be "the prer
 Verification: 35 e2e tests, 25 unit tests, `npm run check` clean, 49 of 49 visual regions unchanged. The Lighthouse SEO and accessibility scores the plan said to report were not run (no Lighthouse available in this environment); the JavaScript-off metadata assertions cover the SEO content.
 
 Smoke script: 17 of 17 against the local build. Against today's production (still Vue) it fails 7 of 14, exactly on the things the migration changes (sitemap, robots, prerendered content, the app shell for unknown URLs, Firestore content in the new build). Cookiebot draws no banner for an automated browser, so the script checks that its script loads and initialises; **seeing the banner remains a manual step at cutover**.
+
+## First CI run (PR "Migrate the website from Vue 2 to React 19")
+
+Failed on the runner, passed locally: `SITE_URL` came from `.env`, which is git-ignored and so absent in CI, and `new URL(path, undefined)` threw while prerendering `/`. Fixed by giving `SITE_URL` (app and `scripts/postbuild.mjs`) the production default, with `VITE_SITE_URL` as an optional override. Lesson: a green local build proves nothing about files that are git-ignored; reproduce CI by building with them moved away.
