@@ -23,6 +23,8 @@
 }
 
 html {
+  /* Vuetify's default text colour: 87% black. */
+  color: rgba(0, 0, 0, 0.87);
   font-family: var(--font-sans);
   scroll-padding-top: var(--header-h);
 }

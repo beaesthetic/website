@@ -13,7 +13,7 @@ export function Logo() {
       alt="BeAesthetic"
       width={190}
       height={85}
-      className="aspect-[2.24] w-[190px] object-contain"
+      className="aspect-[2.24] w-full max-w-[190px] object-contain"
     />
   )
 }
@@ -44,10 +44,14 @@ export function AppBar() {
       )}
     >
       <div className="vcontainer flex items-center px-4 md:px-0">
-        <Link to="/" aria-label="BeAesthetic, home">
+        <Link
+          to="/"
+          aria-label="BeAesthetic, home"
+          className="max-w-[190px] min-w-0 flex-1 basis-0"
+        >
           <Logo />
         </Link>
-        <div className="flex-1" />
+        <div className="flex-1 basis-0" />
         <nav aria-label="Principale" className="hidden font-brand text-[10.8px] md:flex">
           {nav.map((item) => (
             <Link

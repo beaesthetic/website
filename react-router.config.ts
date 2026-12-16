@@ -11,6 +11,8 @@ export default {
     const services = await fetchServices()
     assertServicesNotEmpty(services)
     await closeFirestore()
-    return ['/']
+    // Services added to Firestore after this build are served through 404.html (clientLoader)
+    // until the next rebuild.
+    return ['/', ...services.map((service) => `/services/${encodeURIComponent(service.name)}`)]
   },
 } satisfies Config

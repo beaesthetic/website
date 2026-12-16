@@ -23,7 +23,7 @@ export function Footer() {
               <br />
             </div>
             <div className="p-3">
-              <div className="mb-2 font-brand font-bold">Contatti</div>
+              <div className="mb-2 font-brand">Contatti</div>
               <div className="inline-flex flex-wrap">
                 {contacts.map((contact) => (
                   <div key={contact.icon} className="mr-4 flex-auto">

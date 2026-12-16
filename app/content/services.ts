@@ -14,6 +14,10 @@ export async function fetchServices(): Promise<Service[]> {
   )
 }
 
+/** Finds a service by its URL slug (the Firestore `name` field). */
+export const findService = (services: readonly Service[], slug: string | undefined) =>
+  services.find((service) => service.name === slug)
+
 /** Build-time guard: an empty read must stop the build so an empty site is never deployed. */
 export function assertServicesNotEmpty(services: readonly Service[]): void {
   if (services.length === 0) {

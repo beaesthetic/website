@@ -21,7 +21,7 @@ function ServiceCard({ service }: { service: Service }) {
           className="absolute inset-0 bg-gradient-to-t from-black/[.11] via-black/40 to-black/[.11]"
         />
         <div className="relative flex h-full items-center justify-center p-4 text-center text-white">
-          <div className="w-full px-3">
+          <div data-service-title className="w-full px-3">
             <hr className="mx-12 my-4 border-white" />
             <span className="font-brand text-2xl leading-[1.6rem] font-normal tracking-[.1em] break-words uppercase">
               {service.title}

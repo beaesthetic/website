@@ -9,7 +9,7 @@ export function WhereIAm() {
     <div className="vcontainer px-4 py-16 text-black">
       <div className="-m-3 grid md:grid-cols-2">
         <div className="p-3">
-          <SectionTitle bold>Dove Sono</SectionTitle>
+          <SectionTitle>Dove Sono</SectionTitle>
           <div className="mx-auto h-[400px] text-center">
             <iframe
               title="Mappa: dove si trova BeAesthetic"
@@ -24,7 +24,7 @@ export function WhereIAm() {
           </div>
         </div>
         <div id="timetables" className="p-3">
-          <SectionTitle bold>Orari</SectionTitle>
+          <SectionTitle>Orari</SectionTitle>
           <table className="mx-auto mt-8 border-separate border-spacing-[2px] text-center font-brand text-xl leading-8 font-normal tracking-[.0125em]">
             <tbody>
               {timetable.map((slot) => (

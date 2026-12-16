@@ -54,3 +54,27 @@ What the comparison taught us:
 
 Assets: `public/img/services/solarium.jpg` re-encoded in place, 4032 px wide and 907 KB down to 1280 px and 217 KB, same path, name and format. The other JPEGs (100 to 220 KB, at most 1620 px) were left alone, and PNGs were not touched.
 Findings for later slices: the Vue promo page defines an expiry filter (`promotions`) but its template loops over the unfiltered `promo`, so expired promos currently show; listing only active ones in slice 5 is a visible behaviour change, as decided.
+
+## Slice 4: service page (branch `slice/4-service-page`)
+
+Built: `/services/:serviceName` (header image, title, descriptions), a `RichText` component that sanitises Firestore HTML (`isomorphic-dompurify`, unit-tested), `useService`, prerendering of every service slug from Firestore, and a `clientLoader` for runtime loads.
+
+Confirmed:
+- **The SPA fallback works.** A valid slug that was not prerendered (a service added after the last build), served through `404.html`, boots the app, runs the `clientLoader` and renders the page (e2e test simulates Pages answering with `404.html`). This closes the open item from the Deploy and CI ticket.
+- The six services (`body`, `epilation`, `face`, `feet`, `hands`, `solarium`) prerender to static HTML with title, h1 and descriptions, with JavaScript off.
+
+Visual check: all 37 regions across shell, home and service match at 1440, 800 and 390px: box differences 0px, pixel diffs 0.00% to 0.80%.
+
+Corrections to earlier assumptions (important):
+- **Montserrat "bold" is regular on the live site.** Probed on 7 elements: the live rendering matches weight 400 best and a true 700 worst (11% to 29% of text pixels differ). So parity means `font-normal` everywhere; slices 2 and 3 had used real bold. See the amendment on the icons, fonts and assets ticket.
+- **Live deep links 404.** The comparison tool must load the live home and navigate with the Vue router, because GitHub Pages returns its own 404 for `/services/face`.
+- **Vacuous comparisons.** Masking images to white made white-on-photo text invisible on both sides, so title checks passed trivially. Masked areas are now solid grey. Check that a comparison can actually fail before trusting it.
+- **Element screenshots of tall elements are unreliable** when the page has `scroll-padding-top`; the tool now captures by page-coordinate clip.
+- Pixel diff of a whole section is insensitive to small text changes. For text weight or size, probe the text rectangle itself.
+
+Bugs found by the comparison and fixed:
+- The partners strip used `justify-center` in a scroll container, which pushed the first logos to x = -287px where scrolling cannot reach them. An inner `mx-auto` box fixes it.
+- The logo shrinks to 155px on phones (it shares free space with the spacer) and the menu button is 48px, not 36px.
+
+Vuetify facts: columns of `row`s are percentages of the row (viewport + 24px) when the row is not inside a container; the Vue template's divider condition (`descriptions.size`) is always false, so the service page has no dividers; image placeholders are blurred 2px unless the mask removes the filter.
+Accepted deviation, excluded from the pixel diff: service card titles wrap at words instead of breaking mid-word ("CORP / O").

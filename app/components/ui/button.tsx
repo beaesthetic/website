@@ -6,8 +6,8 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        text: 'h-9 min-w-16 rounded px-4 font-bold tracking-[.0892857143em] text-black hover:bg-black/5 data-[active=true]:bg-antique',
-        icon: 'size-9 rounded-full text-black hover:bg-black/5',
+        text: 'h-9 min-w-16 rounded px-4 font-normal tracking-[.0892857143em] text-black hover:bg-black/5 data-[active=true]:bg-antique',
+        icon: 'size-12 rounded-full text-black hover:bg-black/5',
       },
     },
     defaultVariants: { variant: 'text' },

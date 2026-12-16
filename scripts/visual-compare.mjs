@@ -28,14 +28,26 @@ const selected = names.length > 0 ? names : Object.keys(targets)
 const MASK_CSS = `
   *, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
   html { scroll-behavior: auto !important; }
-  img, iframe, video, [data-mask], .v-image__image, .v-image__placeholder { visibility: hidden !important; }
+  iframe, video, .v-image__placeholder { visibility: hidden !important; }
+  /* Push the picture out of its box so the grey background shows, like the live placeholders. */
+  img { object-position: -100000px 0 !important; background: #555 !important; }
+  /* Masked photo areas become solid grey (not white) so white text on them stays visible. */
+  [data-mask], .v-image__image { background: #555 !important; }
+  .v-image__image--preload { filter: none !important; }
   ${HIDE_ALWAYS.map((s) => `${s}`).join(', ')} { display: none !important; }
 `
 
 async function open(browser, origin, path, width) {
   const page = await browser.newPage({ viewport: { width, height: 900 } })
-  await page.goto(origin + path, { waitUntil: 'load' })
-  await page.waitForTimeout(origin === LIVE_ORIGIN ? 4000 : 1500)
+  const live = origin === LIVE_ORIGIN
+  // The live site is a client-rendered SPA with no 404 fallback: a direct load of a deep link
+  // returns GitHub's 404 page. Load the home and navigate inside the app, like a visitor does.
+  await page.goto(origin + (live ? '/' : path), { waitUntil: 'load' })
+  await page.waitForTimeout(live ? 4000 : 1500)
+  if (live && path !== '/') {
+    await page.evaluate((to) => document.querySelector('#app').__vue__.$router.push(to), path)
+    await page.waitForTimeout(3000)
+  }
   await page.addStyleTag({ content: MASK_CSS })
   return page
 }
@@ -57,18 +69,28 @@ async function applyMask(page, selectors = []) {
   for (const selector of selectors) {
     await page
       .locator(selector)
-      .first()
-      .evaluate((el) => (el.style.visibility = 'hidden'))
+      .evaluateAll((els) => els.forEach((el) => (el.style.visibility = 'hidden')))
   }
 }
 
+// Captures by page-coordinate clip from the top of the page, not `locator.screenshot()`: the
+// latter scrolls the element into view, and scroll-padding or a fixed header then shifts where a
+// tall element is clipped.
 async function capture(page, selector, hideHeader) {
   if (hideHeader)
     await page
       .locator(hideHeader)
       .first()
       .evaluate((el) => (el.style.visibility = 'hidden'))
-  const png = await page.locator(selector).first().screenshot({ animations: 'disabled' })
+  await page.evaluate(() => window.scrollTo(0, 0))
+  const rect = await page
+    .locator(selector)
+    .first()
+    .evaluate((el) => {
+      const r = el.getBoundingClientRect()
+      return { x: r.x, y: r.y, width: r.width, height: r.height }
+    })
+  const png = await page.screenshot({ clip: rect, fullPage: true, animations: 'disabled' })
   if (hideHeader)
     await page
       .locator(hideHeader)

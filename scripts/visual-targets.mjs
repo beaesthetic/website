@@ -9,6 +9,15 @@ export const HIDE_ALWAYS = ['#CybotCookiebotDialog', '#CybotCookiebotDialogBodyU
 export const HEADER = { live: '.v-app-bar', local: 'header' }
 
 export const targets = {
+  service: {
+    path: '/services/face',
+    pairs: [
+      { name: 'header image', live: '#service-detail .v-image', local: '#service-header' },
+      { name: 'title', live: '.service-header', local: '#service-header .vcontainer' },
+      { name: 'descriptions', live: '#service-detail .row.my-5', local: '#service-body' },
+      { name: 'footer', live: 'footer.v-footer', local: 'footer' },
+    ],
+  },
   home: {
     path: '/',
     pairs: [
@@ -22,7 +31,13 @@ export const targets = {
         // Slice 5 builds the promo banner; until then its column is hidden on both sides.
         mask: { live: ['#contact-header .col-5'], local: ['#promo-banner-slot'] },
       },
-      { name: 'services', live: '#services', local: '#services' },
+      {
+        name: 'services',
+        live: '#services',
+        local: '#services',
+        // Accepted deviation: the live titles break mid-word ("CORP / O"); ours wrap at words.
+        mask: { live: ['#services .service-title'], local: ['[data-service-title]'] },
+      },
       { name: 'where I am', live: '#section-where-i-am', local: '#section-where-i-am' },
       { name: 'timetable', live: '#timetables', local: '#timetables' },
       { name: 'partners', live: '#partners', local: '#partners' },

@@ -54,29 +54,30 @@ export function Partners() {
       <div className="-mx-1 mt-3 -mb-1 p-1">
         <div className="flex p-4">
           {arrow(-1, overflow.prev)}
-          <div
-            ref={track}
-            className="flex flex-auto items-center justify-center overflow-x-auto [scrollbar-width:none]"
-          >
-            {partners.map((partner) => (
-              <a
-                key={partner.name}
-                href={partner.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-4 block shrink-0"
-              >
-                <img
-                  src={partner.picture}
-                  alt={partner.name}
-                  width={300}
-                  height={60}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[5] w-[300px] object-contain"
-                />
-              </a>
-            ))}
+          <div ref={track} className="flex-auto overflow-x-auto [scrollbar-width:none]">
+            {/* mx-auto centres the logos when they fit and left-aligns them when they overflow;
+                `justify-center` would push the first logos off-screen where scrolling cannot reach. */}
+            <div className="mx-auto flex w-max items-center">
+              {partners.map((partner) => (
+                <a
+                  key={partner.name}
+                  href={partner.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mx-4 block shrink-0"
+                >
+                  <img
+                    src={partner.picture}
+                    alt={partner.name}
+                    width={300}
+                    height={60}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[5] w-[300px] object-contain"
+                  />
+                </a>
+              ))}
+            </div>
           </div>
           {arrow(1, overflow.next)}
         </div>

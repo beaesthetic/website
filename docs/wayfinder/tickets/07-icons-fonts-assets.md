@@ -18,3 +18,6 @@ Decided with the user (all recommendations accepted):
 - **Image paths:** `public/img/` keeps its layout and filenames exactly, because Firestore documents point at them.
 - **Image weight:** oversized originals are recompressed once, in place, with the same paths, names and formats. Components add `loading="lazy"`, `decoding="async"` and explicit aspect ratios, with `fetchpriority="high"` on the hero. No new image build pipeline. Done in the home and service-page slices.
 - **Logo:** use `be-aesthetic-fit.svg` only if it passes the screenshot check as identical; otherwise keep the PNG.
+
+## Amendment (found while building slice 4)
+The decision "weights at parity with today's rendering: titles at 400, nav at bold" assumed the live site's bold is the browser's synthesised bold. Measured, it is not: for every Montserrat element the Vue CSS marks bold, the live rendering matches a regular 400 weight best (7 elements probed; true 700 was the worst match for all of them, with 11% to 29% of text pixels differing). So parity means regular 400 everywhere. The app uses `font-normal` for all Montserrat text. A real bold is a design change for later, not part of the migration.

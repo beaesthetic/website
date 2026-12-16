@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { fetchServices } from './services'
+import { fetchServices, findService } from './services'
 import type { Service } from './schemas'
 
 /**
@@ -8,3 +8,11 @@ import type { Service } from './schemas'
  */
 export const useServices = (initialData?: Service[]) =>
   useQuery({ queryKey: ['services'], queryFn: fetchServices, initialData })
+
+/** One service by slug, seeded from the route loader and refreshed quietly on the client. */
+export const useService = (slug: string | undefined, initialData?: Service) =>
+  useQuery({
+    queryKey: ['service', slug],
+    queryFn: async () => findService(await fetchServices(), slug) ?? null,
+    initialData,
+  })
