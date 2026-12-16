@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
+import { fetchPromos } from './promo'
 import { fetchServices, findService } from './services'
-import type { Service } from './schemas'
+import type { Promo, Service } from './schemas'
 
 /**
  * Services for the client. `initialData` comes from the route loader (read at build time), so the
@@ -16,3 +17,7 @@ export const useService = (slug: string | undefined, initialData?: Service) =>
     queryFn: async () => findService(await fetchServices(), slug) ?? null,
     initialData,
   })
+
+/** Promotions, seeded from the route loader and refreshed quietly on the client. */
+export const usePromos = (initialData?: Promo[]) =>
+  useQuery({ queryKey: ['promos'], queryFn: fetchPromos, initialData })

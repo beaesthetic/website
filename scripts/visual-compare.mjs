@@ -45,7 +45,9 @@ async function open(browser, origin, path, width) {
   await page.goto(origin + (live ? '/' : path), { waitUntil: 'load' })
   await page.waitForTimeout(live ? 4000 : 1500)
   if (live && path !== '/') {
-    await page.evaluate((to) => document.querySelector('#app').__vue__.$router.push(to), path)
+    await page.evaluate((to) => {
+      void document.querySelector('#app').__vue__.$router.push(to)
+    }, path)
     await page.waitForTimeout(3000)
   }
   await page.addStyleTag({ content: MASK_CSS })
@@ -63,6 +65,17 @@ async function measure(page, selector, fromBottom) {
       // other sections are still stubs. Their size and horizontal position are still compared.
       return { x: r.x, y: skipY ? 0 : r.y + (fixed ? 0 : scrollY), w: r.width, h: r.height }
     }, fromBottom)
+}
+
+/** Removes elements from layout (unlike a mask, which keeps their box). */
+async function applyHide(page, selectors = []) {
+  for (const selector of selectors) {
+    await page
+      .locator(selector)
+      .evaluateAll((els) =>
+        els.forEach((el) => el.style.setProperty('display', 'none', 'important')),
+      )
+  }
 }
 
 async function applyMask(page, selectors = []) {
@@ -144,6 +157,8 @@ for (const name of selected) {
           Math.abs(lb.w - nb.w),
           Math.abs(lb.h - nb.h),
         )
+        await applyHide(live, target.hide?.live)
+        await applyHide(local, target.hide?.local)
         await applyMask(live, pair.mask?.live)
         await applyMask(local, pair.mask?.local)
         const hide = pair.isHeader ? null : [HEADER.live, HEADER.local]

@@ -1,3 +1,4 @@
+import { Timestamp } from 'firebase/firestore'
 import { z } from 'zod'
 
 /** One block on a service detail page. */
@@ -17,6 +18,19 @@ export const serviceSchema = z.object({
   descriptions: z.array(serviceDescription).default([]),
 })
 export type Service = z.infer<typeof serviceSchema>
+
+/** A `website-promo` document. Timestamps become `Date`s here, once, at the boundary. */
+export const promoSchema = z.object({
+  name: z.string().min(1),
+  description: z.string().default(''),
+  image: z.string(),
+  insertDate: z.instanceof(Timestamp).transform((t) => t.toDate()),
+  expiryDate: z
+    .instanceof(Timestamp)
+    .transform((t) => t.toDate())
+    .optional(),
+})
+export type Promo = z.infer<typeof promoSchema>
 
 /** Parses Firestore documents, skipping (and logging) malformed ones instead of breaking the page. */
 export function parseDocuments<T>(

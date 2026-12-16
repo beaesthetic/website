@@ -78,3 +78,16 @@ Bugs found by the comparison and fixed:
 
 Vuetify facts: columns of `row`s are percentages of the row (viewport + 24px) when the row is not inside a container; the Vue template's divider condition (`descriptions.size`) is always false, so the service page has no dividers; image placeholders are blurred 2px unless the mask removes the filter.
 Accepted deviation, excluded from the pixel diff: service card titles wrap at words instead of breaking mid-word ("CORP / O").
+
+## Slice 5: promo page and home banner (branch `slice/5-promo`)
+
+Built: `/promo` (prerendered, with a `clientLoader` so a promotion that expired since the last build disappears on load), the `PromoCard`, the home banner in the contact bar, the `promoSchema` (Firestore `Timestamp` to `Date` at the boundary), and the active-promo rules in `content/promo.ts` (11 unit tests across slices 5's rules, schema and date formatting).
+
+Behaviour changes, deliberate:
+- "Active" is no `expiryDate`, or one still ahead. The Vue site listed every promotion including expired ones, and its banner picked the latest by `insertDate` regardless of expiry. Today Firestore has two promotions; "Promo Solarium" expired on 2022-05-21, so the new page shows only "Tessera Solarium".
+- An empty page shows "Al momento non ci sono promozioni attive." (the Vue page was blank).
+- Expiry dates format in the `Europe/Rome` zone so the prerendered HTML and the browser agree near midnight.
+
+Visual check: 49 regions (shell, home, service, promo) match at 1440, 800 and 390px: boxes within 0.4px, pixel diffs 0.00% to 0.80%. For promo the comparison hides the expired card on the live page (accepted deviation) and masks the banner text (the live banner can show a different promotion).
+
+Lessons: Vuetify utilities such as `d-flex` use `!important`, so a comparison that hides live elements must set `display` with `important`. `v-container` has 12px padding that `.vcontainer` does not; the promo list needs `p-3`.

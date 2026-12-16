@@ -13,6 +13,10 @@ export default {
     await closeFirestore()
     // Services added to Firestore after this build are served through 404.html (clientLoader)
     // until the next rebuild.
-    return ['/', ...services.map((service) => `/services/${encodeURIComponent(service.name)}`)]
+    return [
+      '/',
+      '/promo',
+      ...services.map((service) => `/services/${encodeURIComponent(service.name)}`),
+    ]
   },
 } satisfies Config

@@ -18,6 +18,17 @@ export const targets = {
       { name: 'footer', live: 'footer.v-footer', local: 'footer' },
     ],
   },
+  promo: {
+    path: '/promo',
+    // Accepted deviation: the live page also lists expired promotions (the first card today).
+    hide: { live: ['#promo-detail .row--dense > div >> nth=0'] },
+    pairs: [
+      { name: 'header image', live: '#promo-detail .v-image', local: '#promo-header' },
+      { name: 'title', live: '.page-header', local: '#promo-header .vcontainer' },
+      { name: 'cards', live: '#promo-detail .row--dense', local: '#promo-list' },
+      { name: 'footer', live: 'footer.v-footer', local: 'footer' },
+    ],
+  },
   home: {
     path: '/',
     pairs: [
@@ -28,8 +39,9 @@ export const targets = {
         live: '#contact-header',
         local: '#contact-header',
         minWidth: 960,
-        // Slice 5 builds the promo banner; until then its column is hidden on both sides.
-        mask: { live: ['#contact-header .col-5'], local: ['#promo-banner-slot'] },
+        // Accepted deviation: the live banner shows the latest promotion even when expired; ours
+        // shows the latest active one, so the banner's text can differ. Its box is still compared.
+        mask: { live: ['#contact-header .promo-content a'], local: ['[data-promo-text]'] },
       },
       {
         name: 'services',
