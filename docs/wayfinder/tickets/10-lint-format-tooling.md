@@ -17,3 +17,6 @@ Decided with the user (all recommendations accepted):
 - **Hooks:** none (no husky or lint-staged). CI is the gate.
 - **Package manager and Node:** npm with the existing `package-lock.json`, and `.nvmrc` on Node 26.
 - **Style and layout:** Prettier defaults with `printWidth: 100` and an `.editorconfig`; unit tests live beside their code as `*.test.ts`; Playwright tests live in `e2e/`.
+
+## Amendment (found while building slice 1)
+`eslint-plugin-jsx-a11y` 6.10.2 only supports ESLint up to 9, so the project uses ESLint 9.39 (every planned plugin supports it) instead of 10. Revisit when jsx-a11y supports ESLint 10; Renovate will surface it.

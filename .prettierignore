@@ -1,0 +1,13 @@
+build/
+.react-router/
+node_modules/
+package-lock.json
+src/
+prototypes/
+public/
+docs/
+playwright-report/
+test-results/
+.claude/
+.github/workflows/trivy.yml
+.github/trivy-markdown.tpl

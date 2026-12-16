@@ -1,0 +1,49 @@
+@import '@fontsource-variable/montserrat';
+@import 'tailwindcss';
+
+@theme {
+  /* Vuetify 2 breakpoints (threshold minus scrollbar), so existing layouts line up. */
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 960px;
+  --breakpoint-lg: 1264px;
+  --breakpoint-xl: 1904px;
+  --breakpoint-2xl: 99999px;
+
+  --font-sans: Roboto, system-ui, sans-serif;
+  --font-brand: 'Montserrat Variable', sans-serif;
+  --color-antique: antiquewhite;
+  --shadow-appbar:
+    0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14),
+    0 1px 10px 0 rgba(0, 0, 0, 0.12);
+}
+
+:root {
+  /* One source of truth for the fixed header; content padding and anchor offset read it. */
+  --header-h: 128px;
+}
+
+html {
+  font-family: var(--font-sans);
+  scroll-padding-top: var(--header-h);
+}
+
+/* Vuetify's .container: max-width steps at md / lg / xl. */
+.vcontainer {
+  width: 100%;
+  margin-inline: auto;
+}
+@media (min-width: 960px) {
+  .vcontainer {
+    max-width: 900px;
+  }
+}
+@media (min-width: 1264px) {
+  .vcontainer {
+    max-width: 1185px;
+  }
+}
+@media (min-width: 1904px) {
+  .vcontainer {
+    max-width: 1785px;
+  }
+}

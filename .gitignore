@@ -157,3 +157,8 @@ hugo-cv/hugo_stats.json
 hugo-cv/static/assets/cvs/
 
 .idea/**
+# React Router / Playwright
+.react-router/
+build/
+playwright-report/
+test-results/
