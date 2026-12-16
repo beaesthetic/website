@@ -1,6 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
+import { AppBar } from './components/app-bar'
+import { Footer } from './components/footer'
 import './app.css'
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -10,6 +12,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
+        {/* Cookie consent: must stay in <head> and run first so it can block other scripts. */}
+        <script
+          id="Cookiebot"
+          src="https://consent.cookiebot.com/uc.js"
+          data-cbid="8d2b4fee-a9ce-46ef-89c2-8082adcb4756"
+          data-blockingmode="auto"
+        />
         <Meta />
         <Links />
       </head>
@@ -26,7 +35,11 @@ export default function App() {
   const [queryClient] = useState(() => new QueryClient())
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <AppBar />
+      <main>
+        <Outlet />
+      </main>
+      <Footer />
     </QueryClientProvider>
   )
 }

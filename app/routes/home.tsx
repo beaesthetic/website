@@ -15,7 +15,7 @@ export function meta() {
 export default function Home({ loaderData }: Route.ComponentProps) {
   const { data: services = [] } = useServices(loaderData.services)
   return (
-    <main className="vcontainer px-4 py-16">
+    <div className="vcontainer px-4 pt-[calc(var(--header-h)+4rem)] pb-16">
       <h1 className="text-center font-brand text-2xl uppercase tracking-[.1em]">
         Trattamenti Professionali
       </h1>
@@ -24,6 +24,6 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <li key={s.name}>{s.title}</li>
         ))}
       </ul>
-    </main>
+    </div>
   )
 }

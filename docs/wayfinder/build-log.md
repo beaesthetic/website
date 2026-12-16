@@ -18,3 +18,20 @@ Differences from the plan:
 - The deploy workflow also triggers on PRs into `react-migration`, not just `main`.
 
 Not done in slice 1 on purpose: the app bar, real home, other routes, sitemap, robots.txt and meta (later slices); the Pages source switch (cutover).
+
+## Slice 2: shell (branch `slice/2-shell`)
+
+Built: app bar with scroll shadow, mobile drawer (Radix dialog, shadcn-style Sheet), footer, the Cookiebot script in `<head>`, one `Icon` component with the six MDI icons, typed `nav` / `contacts` / `business` data.
+
+Visual check (`npm run test:visual shell`, needs `npm run build` and `npm run preview` running): app bar and footer match the live site at 1440, 800 and 390px, with box differences of 0px and pixel diffs of 0.06% to 0.71% against the 1% limit.
+
+What the comparison taught us (keep for later slices):
+- Vuetify's `row` has negative margins that cancel the `container` padding, but column padding stays: copying both paddings doubles the inset.
+- `v-card__text` is 14px, 22px line height, 60% black, with 0.0071em letter-spacing. Text inside Vuetify cards inherits all of that.
+- `v-layout` items are `flex: 1 1 auto`: wrapped rows grow and centre their content.
+- The preview server must not cache its file list (`sirv --dev`), or a rebuild serves a stale index with missing assets.
+- The comparison tolerates a ±1px vertical shift in the pixel diff (fractional layout offsets); box geometry is compared exactly.
+- The vertical position of a region anchored to the page bottom (footer) is not compared, because page heights differ while other sections are stubs.
+- `eslint-plugin-react-hooks` v7 forbids `setState` inside an effect: close the drawer from the link's click handler.
+
+Differences from the live site (accepted): bold text is a true 700 from the variable font, where the live site uses the browser's synthesised bold. It shows up as slightly heavier "Contatti" in the footer.
