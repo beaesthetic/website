@@ -1,4 +1,5 @@
 import {
+  mdiArrowRight,
   mdiCalendarClock,
   mdiChevronLeft,
   mdiChevronRight,
@@ -12,6 +13,7 @@ import { cn } from '~/lib/cn'
 
 // Only the six icons the site uses; each import is tree-shaken to a single path string.
 const icons = {
+  arrowRight: mdiArrowRight,
   calendarClock: mdiCalendarClock,
   chevronLeft: mdiChevronLeft,
   chevronRight: mdiChevronRight,

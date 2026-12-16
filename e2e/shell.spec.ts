@@ -19,6 +19,7 @@ test.describe('prerendered shell (JavaScript off)', () => {
       'href',
       '/#services',
     )
+    await expect(nav.getByRole('link', { name: 'Il centro' })).toHaveAttribute('href', '/#centro')
     await expect(page.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute(
       'href',
       '/privacy-policy/',
@@ -26,6 +27,10 @@ test.describe('prerendered shell (JavaScript off)', () => {
     await expect(
       page.getByRole('contentinfo').getByRole('link', { name: 'centro.beaesthetic' }),
     ).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Prenota su WhatsApp' }).first()).toHaveAttribute(
+      'href',
+      'https://wa.me/393515253634',
+    )
   })
 })
 
@@ -34,8 +39,9 @@ test('mobile drawer opens, lists the nav and closes on selection', async ({ page
   await page.goto('/')
   await page.getByRole('button', { name: 'Apri il menu' }).click()
   const dialog = page.getByRole('dialog')
+  // Five pages plus the WhatsApp booking button.
   await expect(dialog.getByRole('link')).toHaveCount(6)
   await dialog.getByRole('link', { name: 'Contatti' }).click()
   await expect(dialog).toBeHidden()
-  await expect(page).toHaveURL(/#contacts$/)
+  await expect(page).toHaveURL(/#contatti$/)
 })

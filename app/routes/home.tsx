@@ -2,10 +2,11 @@ import { usePromos, useServices } from '~/content/queries'
 import { fetchPromos, latestActivePromo } from '~/content/promo'
 import { fetchServices } from '~/content/services'
 import { pageMeta } from '~/lib/seo'
+import { Centro } from '~/sections/centro'
+import { Contact } from '~/sections/contact'
 import { Hero } from '~/sections/hero'
-import { Partners } from '~/sections/partners'
+import { PromoSpotlight } from '~/sections/promo-spotlight'
 import { Services } from '~/sections/services'
-import { WhereIAm } from '~/sections/where-i-am'
 import type { Route } from './+types/home'
 
 // Runs at build time (prerender); the result is baked into the static HTML.
@@ -29,15 +30,16 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   const { data: promos = [] } = usePromos(loaderData.promos)
   return (
     <>
-      <Hero promo={latestActivePromo(promos, new Date())} />
+      <Hero />
       <section id="services">
         <Services services={services} />
       </section>
-      <section id="section-where-i-am">
-        <WhereIAm />
+      <PromoSpotlight promo={latestActivePromo(promos, new Date())} />
+      <section id="centro">
+        <Centro />
       </section>
-      <section id="partners">
-        <Partners />
+      <section id="contact">
+        <Contact />
       </section>
     </>
   )

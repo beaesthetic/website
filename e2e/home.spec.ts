@@ -5,12 +5,15 @@ test.use({ javaScriptEnabled: false })
 
 test('home has all its sections with real content', async ({ page }) => {
   await page.goto('/')
-  for (const name of ['Trattamenti Professionali', 'Dove Sono', 'Orari', 'Marchi Selezionati']) {
+  for (const name of [
+    'I nostri trattamenti',
+    'Un posto tutto per te, a Cagli.',
+    'Orari',
+    'Vieni a trovarci',
+  ]) {
     await expect(page.getByRole('heading', { name })).toBeVisible()
   }
-  await expect(
-    page.locator('section#services, section#section-where-i-am, section#partners'),
-  ).toHaveCount(3)
+  await expect(page.locator('section#services, section#centro, section#contact')).toHaveCount(3)
 })
 
 test('service cards are real links to /services/:name', async ({ page }) => {
@@ -22,17 +25,27 @@ test('service cards are real links to /services/:name', async ({ page }) => {
   }
 })
 
-test('timetable lists the seven days and the map is embedded lazily', async ({ page }) => {
+test('timetable shows Monday and Sunday as closed, and the map is embedded lazily', async ({
+  page,
+}) => {
   await page.goto('/')
-  await expect(page.locator('#timetables tr')).toHaveCount(7)
-  await expect(page.getByRole('cell', { name: 'Domenica' })).toBeVisible()
+  await expect(page.locator('#orari tr')).toHaveCount(4)
+  for (const day of ['Lunedì', 'Domenica']) {
+    await expect(page.locator('#orari tr', { hasText: day })).toContainText('Chiuso')
+  }
+  await expect(page.locator('#orari tr', { hasText: 'Martedì – Venerdì' })).toContainText(
+    '9.00 – 19.00',
+  )
   await expect(page.locator('iframe[title^="Mappa"]')).toHaveAttribute('loading', 'lazy')
 })
 
-test('partner links open safely in a new tab', async ({ page }) => {
+test('brand logos link to the brands and open safely in a new tab', async ({ page }) => {
   await page.goto('/')
   const links = page.locator('#partners a')
   await expect(links).toHaveCount(3)
+  for (const name of ['E-Brand', 'Passione Unghie', 'Dermatrophine Pro']) {
+    await expect(page.locator('#partners').getByRole('img', { name })).toBeVisible()
+  }
   for (const link of await links.all()) {
     await expect(link).toHaveAttribute('target', '_blank')
     await expect(link).toHaveAttribute('rel', /noopener/)
